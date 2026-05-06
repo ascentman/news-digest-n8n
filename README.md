@@ -17,7 +17,7 @@ Every morning (or on `/update`), the bot collects data from multiple sources, me
 | RSS feeds (×2) | News headlines |
 | Telegram channel (HTML scrape) | Additional local news |
 
-The AI agent (DeepSeek V3 via OpenRouter, fallback: Mistral Small Latest) formats everything into a clean, readable Telegram message.
+The AI agent (Gemma 4 free via OpenRouter, fallback: Mistral Small Latest) formats everything into a clean, readable Telegram message.
 
 ## Flow
 
@@ -34,12 +34,12 @@ The AI agent (DeepSeek V3 via OpenRouter, fallback: Mistral Small Latest) format
 7. **HTML scrape** — Fetches news from a Telegram channel page
 8. **Merge** — Combines all collected data into one payload
 9. **Code in JavaScript** — Pre-processes and structures the merged data
-10. **AI Agent** — Formats the digest using DeepSeek V3 (OpenRouter); falls back to Mistral Small Latest on failure
+10. **AI Agent** — Formats the digest using Gemma 4 (OpenRouter); falls back to Mistral Small Latest on failure
 11. **Send a text message** — Posts the result to Telegram chat
 
 ## Models
 
-- **Primary:** `deepseek/deepseek-chat-v3-0324` via OpenRouter (free tier)
+- **Primary:** `google/gemma-4-31b-it:free` via OpenRouter (free tier)
 - **Fallback:** `mistral-small-latest` via Mistral API (free tier)
 
 ## Requirements
